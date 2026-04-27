@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  mariadb:
+    build: 
+      context: ./requirements/mariadb
+    container_name: mariadb
+    # “expose” is used to expose the port
+    expose:
+      - "3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - inception
+    env_file:
+      - ./.env
+    restart: always
+  nginx:
+    build:
+      context: ./requirements/nginx
+    container_name: nginx
+    ports:
+      - "443:443"
+    volumes:
+      - wp_data:/var/www/html
+    networks:
+      - inception
+    env_file:
+      - ./.env
+    depends_on:
+      - wordpress
+    restart: always
+  wordpress:
+    build:
+      context: ./requirements/wordpress
+    container_name: wordpress
+    volumes:
+      - wp_data:/var/www/html
+    networks:
+      - inception
+    env_file:
+      - ./.env
+    depends_on:
+      - mariadb
+    restart: always
+
+volumes:
+  mariadb_data:
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: /home/${USER}/data/mariadb
+  wp_data:
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: /home/${USER}/data/wordpress
+
+networks:
+  inception:
+    driver: bridge
