@@ -451,13 +451,13 @@ volumes:
 │                     Inception Stack                         │
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
-│  WordPress Container ←→ ~/data/wordpress/ (Host)          │
-│  (wp-content, plugins, uploads)                           │
+│  WordPress Container ←→ ~/data/wordpress/ (Host)            │
+│  (wp-content, plugins, uploads)                             │
 │                                                             │
-│  MariaDB Container ←→ ~/data/mariadb/ (Host)              │
-│  (Database files)                                          │
+│  MariaDB Container ←→ ~/data/mariadb/ (Host)                │
+│  (Database files)                                           │
 │                                                             │
-│  Nginx Container (Stateless - no persistence)             │
+│  Nginx Container (Stateless - no persistence)               │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -633,22 +633,22 @@ docker-compose -f ./srcs/docker-compose.yml config
 │                     Host Machine                        │
 ├─────────────────────────────────────────────────────────┤
 │                                                         │
-│  Port 443 ──→ [Nginx Container]                        │
-│               └──→ [WordPress Container]               │
-│                   └──→ [MariaDB Container]             │
+│  Port 443 ──→ [Nginx Container]                         │
+│               └──→ [WordPress Container]                │
+│                   └──→ [MariaDB Container]              │
 │                                                         │
-│  Network: inception (Docker bridge network)            │
-│  - DNS resolution between containers                   │
-│  - mariadb:3306 (internal only)                        │
-│  - wordpress:9000 (internal only)                      │
-│  - nginx:443 (exposed to host)                         │
+│  Network: inception (Docker bridge network)             │
+│  - DNS resolution between containers                    │
+│  - mariadb:3306 (internal only)                         │
+│  - wordpress:9000 (internal only)                       │
+│  - nginx:443 (exposed to host)                          │
 │                                                         │
-│  ┌──────────────────────────────────────────────────┐  │
-│  │ Volumes (Bind Mounts)                           │  │
-│  ├──────────────────────────────────────────────────┤  │
-│  │ ~/data/wordpress/ ←→ /var/www/html (WordPress) │  │
-│  │ ~/data/mariadb/   ←→ /var/lib/mysql (MariaDB) │  │
-│  └──────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │ Volumes (Bind Mounts)                            │   │
+│  ├──────────────────────────────────────────────────┤   │
+│  │ ~/data/wordpress/ ←→ /var/www/html (WordPress)   │   │
+│  │ ~/data/mariadb/   ←→ /var/lib/mysql (MariaDB)    │   │
+│  └──────────────────────────────────────────────────┘   │
 │                                                         │
 └─────────────────────────────────────────────────────────┘
 ```
